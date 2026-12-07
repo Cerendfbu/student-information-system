@@ -50,3 +50,19 @@ The project is currently under development.
 - University: Fenerbahce University
 - Course: System Programming
 - Project Type: Individual Term Project
+
+## Docker Hub
+
+The application image is publicly available on Docker Hub.
+
+Repository: [cerendfbu/sis-project-app](https://hub.docker.com/r/cerendfbu/sis-project-app)
+
+To download the image:
+
+```bash
+docker pull cerendfbu/sis-project-app:latest
+```
+
+The current version includes the C++ application
+and PostgreSQL connection.
+The final version will include CRUD operations and tests.
