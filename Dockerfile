@@ -8,6 +8,13 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# TODO: Copy application source files
-# TODO: Build the C++ application
-# TODO: Define the application startup command
+# Copy application files
+COPY src/ ./src/
+COPY include/ ./include/
+COPY Makefile .
+
+# Build the application
+RUN make
+
+# Run the application
+CMD ["./sis"]
