@@ -11,6 +11,7 @@ WORKDIR /app
 # Copy application files
 COPY src/ ./src/
 COPY include/ ./include/
+COPY database/schema.sql ./database/schema.sql
 COPY Makefile .
 
 # Build the application
