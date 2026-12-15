@@ -2,7 +2,7 @@ CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -Iinclude
 LDLIBS = -lpqxx -lpq
 TARGET = sis
-SOURCES = src/main.cpp src/Database.cpp
+SOURCES = src/main.cpp src/Database.cpp src/Validation.cpp
 HEADERS = $(wildcard include/*.h)
 
 all: $(TARGET)
