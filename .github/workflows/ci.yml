@@ -1,0 +1,67 @@
+name: Student Information System CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/**'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t sis-project-app:ci .
+
+      - name: Create test network
+        run: docker network create sis-test-network
+
+      - name: Start PostgreSQL test container
+        run: |
+          docker run -d \
+            --name sis-test-postgres \
+            --network sis-test-network \
+            -e POSTGRES_DB=sis_test_db \
+            -e POSTGRES_USER=sis_test_user \
+            -e POSTGRES_PASSWORD=test_password \
+            postgres:latest
+
+      - name: Wait for PostgreSQL
+        run: |
+          for i in $(seq 1 30); do
+            if docker exec sis-test-postgres \
+              pg_isready -h 127.0.0.1 \
+              -U sis_test_user -d sis_test_db; then
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "PostgreSQL is not ready."
+          exit 1
+
+      - name: Run unit and integration tests
+        run: |
+          docker run --rm \
+            --network sis-test-network \
+            -e DB_HOST=sis-test-postgres \
+            -e DB_PORT=5432 \
+            -e POSTGRES_DB=sis_test_db \
+            -e POSTGRES_USER=sis_test_user \
+            -e POSTGRES_PASSWORD=test_password \
+            sis-project-app:ci make test
+
+      - name: Clean up test resources
+        if: always()
+        run: |
+          docker rm -fv sis-test-postgres || true
+          docker network rm sis-test-network || true
