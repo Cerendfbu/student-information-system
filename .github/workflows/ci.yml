@@ -16,8 +16,16 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: Checkout repository
+         - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck
+
+      - name: Check Bash scripts
+        run: shellcheck scripts/*.sh
 
       - name: Build Docker image
         run: docker build -t sis-project-app:ci .
