@@ -8,9 +8,10 @@ RUN apt-get update && apt-get install -y \
 
 WORKDIR /app
 
-# Copy application files
+# Copy application and test files
 COPY src/ ./src/
 COPY include/ ./include/
+COPY tests/ ./tests/
 COPY database/schema.sql ./database/schema.sql
 COPY Makefile .
 
