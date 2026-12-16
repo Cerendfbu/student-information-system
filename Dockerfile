@@ -18,5 +18,8 @@ COPY Makefile .
 # Build the application
 RUN make
 
+# Create the log directory
+RUN mkdir -p /app/logs
+
 # Run the application
 CMD ["./sis"]
