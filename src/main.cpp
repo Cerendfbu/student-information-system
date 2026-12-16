@@ -37,7 +37,7 @@ std::string quoteValue(const std::string& value) {
 
 // Write errors to the log file
 void logError(const std::string& message) {
-    std::ofstream log("sis.log", std::ios::app);
+    std::ofstream log("logs/sis.log", std::ios::app);
 
     if (log.is_open()) {
         std::time_t now = std::time(nullptr);
