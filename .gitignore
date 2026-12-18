@@ -1,0 +1,22 @@
+# Build files
+build/
+*.o
+*.out
+sis
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*~
