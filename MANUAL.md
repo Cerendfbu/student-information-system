@@ -378,3 +378,28 @@ Check that:
 - [Project Overview](README.md)
 - [Installation Guide](INSTALL.md)
 - [Project Wiki](https://github.com/Cerendfbu/student-information-system/wiki)
+## Using Direct Commands
+
+Users can perform student management operations without opening the interactive menu.
+
+| Command | Description |
+|---|---|
+| `add` | Adds a new student. |
+| `list` | Displays all student records. |
+| `update` | Updates selected fields of an existing student. |
+| `delete` | Deletes a student by ID. |
+| `--help` | Displays available commands. |
+
+To display the available options:
+
+```bash
+sudo docker exec sis-app ./sis --help
+```
+
+The update command requires a student ID and at least one field to change. Other student information remains unchanged.
+
+The direct delete command removes the selected student without an additional confirmation prompt. The interactive menu still asks for confirmation.
+
+Successful commands return exit code 0. Failed commands return exit code 1.
+
+Application logs contain timestamps, successful operations and error messages.
