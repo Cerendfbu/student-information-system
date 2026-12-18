@@ -359,3 +359,29 @@ are used to organize and document project progress.
 ## License
 
 See the LICENSE file for license information.
+
+## Command-Line Usage
+
+The application supports both an interactive menu and direct command-line operations.
+
+Start the system before running these commands.
+
+```bash
+sudo ./scripts/start.sh
+```
+
+Example commands:
+
+```bash
+sudo docker exec sis-app ./sis add --id 9999 --name Alice --surname Smith --dept "Computer Engineering" --email alice@example.com
+
+sudo docker exec sis-app ./sis list
+
+sudo docker exec sis-app ./sis update --id 9999 --email alice.updated@example.com
+
+sudo docker exec sis-app ./sis delete --id 9999
+```
+
+The interactive menu is still available through `docker attach`.
+
+Successful operations and errors are recorded in `logs/sis.log`.
